@@ -3,6 +3,7 @@ package com.example.lostfound;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -39,6 +40,7 @@ public class MapActivity extends AppCompatActivity implements AMapLocationListen
     private AMap aMap;
     private DBHelper dbHelper;
     private AMapLocationClient locationClient;
+    private boolean cameraInitialized = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,13 +111,21 @@ public class MapActivity extends AppCompatActivity implements AMapLocationListen
             aMap.addMarker(options);
         }
 
-        if (first != null) {
+        // 仅在首次进入时定位视野，避免每次 onResume 都把用户拖回第一个标记
+        if (first != null && !cameraInitialized) {
             aMap.moveCamera(CameraUpdateFactory.newLatLngZoom(first, 16f));
+            cameraInitialized = true;
         }
     }
 
     private void startLocate() {
         try {
+            // 重复定位时先释放旧客户端，避免实例泄漏
+            if (locationClient != null) {
+                locationClient.stopLocation();
+                locationClient.onDestroy();
+                locationClient = null;
+            }
             AMapLocationClient.updatePrivacyShow(this, true, true);
             AMapLocationClient.updatePrivacyAgree(this, true);
             locationClient = new AMapLocationClient(getApplicationContext());
@@ -166,6 +176,21 @@ public class MapActivity extends AppCompatActivity implements AMapLocationListen
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         mapView.onSaveInstanceState(outState);
+    }
+
+    public void goBack(View view) {
+        finish();
+    }
+
+    /** 悬浮按钮：重新定位到当前位置 */
+    public void relocate(View view) {
+        if (ActivityCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            startLocate();
+        } else {
+            requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION},
+                    REQ_LOCATION);
+        }
     }
 
     @Override

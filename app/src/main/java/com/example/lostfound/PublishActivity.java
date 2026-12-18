@@ -28,6 +28,8 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
     private EditText etTitle;
     private EditText etDesc;
     private EditText etContact;
+    private EditText etLat;
+    private EditText etLng;
     private RadioGroup rgType;
 
     private DBHelper dbHelper;
@@ -35,7 +37,6 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
 
     private double lat = 0d;
     private double lng = 0d;
-    private boolean located = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +46,8 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
         etTitle = findViewById(R.id.et_title);
         etDesc = findViewById(R.id.et_desc);
         etContact = findViewById(R.id.et_contact);
+        etLat = findViewById(R.id.et_lat);
+        etLng = findViewById(R.id.et_lng);
         rgType = findViewById(R.id.rg_type);
         dbHelper = new DBHelper(this);
 
@@ -85,10 +88,7 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
         }
         lat = aMapLocation.getLatitude();
         lng = aMapLocation.getLongitude();
-        located = true;
         runOnUiThread(() -> {
-            EditText etLat = findViewById(R.id.et_lat);
-            EditText etLng = findViewById(R.id.et_lng);
             etLat.setText(String.valueOf(lat));
             etLng.setText(String.valueOf(lng));
             Toast.makeText(this, "已获取当前位置", Toast.LENGTH_SHORT).show();
@@ -113,24 +113,29 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
         String contact = etContact.getText().toString().trim();
 
         if (!InputValidator.isValidTitle(title)) {
-            Toast.makeText(this, "标题为空、含非法字符或超过 40 字", Toast.LENGTH_SHORT).show();
+            showError(etTitle, "标题不能为空、含非法字符或超过 40 字");
             return;
         }
         if (!InputValidator.isValidDesc(desc)) {
-            Toast.makeText(this, "描述为空、含非法字符或超过 200 字", Toast.LENGTH_SHORT).show();
+            showError(etDesc, "描述不能为空、含非法字符或超过 200 字");
+            return;
+        }
+        if (!InputValidator.isValidContact(contact)) {
+            showError(etContact, "联系方式含非法字符或超过 30 字");
             return;
         }
 
-        if (!located) {
-            String latStr = ((EditText) findViewById(R.id.et_lat)).getText().toString().trim();
-            String lngStr = ((EditText) findViewById(R.id.et_lng)).getText().toString().trim();
-            try {
+        // 优先使用手动填写的坐标，便于定位失败时纠正位置
+        try {
+            String latStr = etLat.getText().toString().trim();
+            String lngStr = etLng.getText().toString().trim();
+            if (!latStr.isEmpty() && !lngStr.isEmpty()) {
                 lat = Double.parseDouble(latStr);
                 lng = Double.parseDouble(lngStr);
-            } catch (NumberFormatException e) {
-                Toast.makeText(this, "坐标格式错误，请先等待定位或手动填写", Toast.LENGTH_SHORT).show();
-                return;
             }
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "坐标格式错误，请填写数字", Toast.LENGTH_SHORT).show();
+            return;
         }
 
         if (!InputValidator.isValidLat(lat) || !InputValidator.isValidLng(lng)) {
@@ -146,6 +151,16 @@ public class PublishActivity extends AppCompatActivity implements AMapLocationLi
         } else {
             Toast.makeText(this, "保存失败，请重试", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void showError(EditText field, String message) {
+        field.setError(message);
+        field.requestFocus();
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    public void goBack(View view) {
+        finish();
     }
 
     @Override

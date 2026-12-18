@@ -1,109 +1,240 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:orientation="vertical"
+    android:background="@color/color_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:background="@drawable/bg_header_gradient"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="26dp"
+        android:paddingBottom="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="发布信息"
-            android:textColor="#18263A"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <EditText
-            android:id="@+id/et_title"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:hint="标题，例如：黑色雨伞"
-            android:inputType="text"
-            android:maxLength="40" />
-
-        <EditText
-            android:id="@+id/et_desc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="描述：丢失 / 捡到的地点、特征"
-            android:inputType="textMultiLine"
-            android:minLines="3"
-            android:gravity="top" />
-
-        <EditText
-            android:id="@+id/et_contact"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="联系方式（选填）"
-            android:inputType="phone" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="类型"
-            android:textColor="#69788C"
-            android:textSize="14sp" />
-
-        <RadioGroup
-            android:id="@+id/rg_type"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <RadioButton
-                android:id="@+id/rb_lost"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="我丢失了" />
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="返回"
+                android:onClick="goBack"
+                android:src="@drawable/ic_back" />
 
-            <RadioButton
-                android:id="@+id/rb_found"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="我捡到了" />
-        </RadioGroup>
+                android:layout_marginStart="8dp"
+                android:text="发布信息"
+                style="@style/PageTitle" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="位置坐标（自动定位，也可手填）"
-            android:textColor="#69788C"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/et_lat"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_marginStart="44dp"
             android:layout_marginTop="6dp"
-            android:hint="纬度 latitude"
-            android:inputType="numberDecimal|numberSigned" />
+            android:text="填写线索，帮助它回家"
+            android:textColor="#CCFFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
 
-        <EditText
-            android:id="@+id/et_lng"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:hint="经度 longitude"
-            android:inputType="numberDecimal|numberSigned" />
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <Button
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="26dp"
-            android:backgroundTint="#1E3C78"
-            android:text="提交发布"
-            android:textColor="#FFFFFF"
-            android:onClick="submit" />
-    </LinearLayout>
-</ScrollView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="基本信息"
+                    style="@style/SectionTitle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="标题"
+                    style="@style/FieldLabel" />
+
+                <EditText
+                    android:id="@+id/et_title"
+                    style="@style/FormInput"
+                    android:layout_marginTop="6dp"
+                    android:hint="例如：黑色雨伞"
+                    android:inputType="text"
+                    android:maxLength="40"
+                    android:singleLine="true" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="详细描述"
+                    style="@style/FieldLabel" />
+
+                <EditText
+                    android:id="@+id/et_desc"
+                    style="@style/FormInput"
+                    android:layout_marginTop="6dp"
+                    android:gravity="top"
+                    android:hint="丢失 / 捡到的地点、物品特征"
+                    android:inputType="textMultiLine"
+                    android:maxLength="200"
+                    android:minLines="3" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="联系方式（选填）"
+                    style="@style/FieldLabel" />
+
+                <EditText
+                    android:id="@+id/et_contact"
+                    style="@style/FormInput"
+                    android:layout_marginTop="6dp"
+                    android:hint="手机号或社交账号"
+                    android:inputType="phone"
+                    android:maxLength="30"
+                    android:singleLine="true" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="信息类型"
+                    style="@style/SectionTitle" />
+
+                <RadioGroup
+                    android:id="@+id/rg_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rb_lost"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="我丢失了"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="14sp" />
+
+                    <RadioButton
+                        android:id="@+id/rb_found"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:text="我捡到了"
+                        android:textColor="@color/color_text_primary"
+                        android:textSize="14sp" />
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="位置信息"
+                    style="@style/SectionTitle" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="自动获取当前位置；若定位失败可手动填写坐标"
+                    style="@style/FieldLabel" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <EditText
+                        android:id="@+id/et_lat"
+                        style="@style/FormInput"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:hint="纬度"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:singleLine="true" />
+
+                    <EditText
+                        android:id="@+id/et_lng"
+                        style="@style/FormInput"
+                        android:layout_width="0dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:hint="经度"
+                        android:inputType="numberDecimal|numberSigned"
+                        android:singleLine="true" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_submit"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_primary_button"
+                android:drawableStart="@drawable/ic_add"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:onClick="submit"
+                android:text="确认发布"
+                android:textColor="@color/color_on_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="发布内容将同步到列表与地图"
+                android:textColor="@color/color_text_hint"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -28,9 +28,11 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void refreshCount() {
-        TextView tvCount = findViewById(R.id.tv_count);
-        int total = dbHelper.countAll();
-        tvCount.setText("当前共 " + total + " 条记录");
+        ((TextView) findViewById(R.id.tv_count)).setText(String.valueOf(dbHelper.countAll()));
+        ((TextView) findViewById(R.id.tv_lost_count)).setText(
+                String.valueOf(dbHelper.countByType("lost")));
+        ((TextView) findViewById(R.id.tv_found_count)).setText(
+                String.valueOf(dbHelper.countByType("found")));
     }
 
     public void goPublish(View view) {

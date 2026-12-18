@@ -12,15 +12,18 @@ public class LostItem {
     private final double lat;
     private final double lng;
     private final String type;   // lost = 失物，found = 招领
+    private final String contact;
     private final long createTime;
 
-    public LostItem(int id, String title, String desc, double lat, double lng, String type, long createTime) {
+    public LostItem(int id, String title, String desc, double lat, double lng,
+                    String type, String contact, long createTime) {
         this.id = id;
         this.title = title;
         this.desc = desc;
         this.lat = lat;
         this.lng = lng;
         this.type = type;
+        this.contact = contact;
         this.createTime = createTime;
     }
 
@@ -46,6 +49,10 @@ public class LostItem {
 
     public String getType() {
         return type;
+    }
+
+    public String getContact() {
+        return contact;
     }
 
     public long getCreateTime() {

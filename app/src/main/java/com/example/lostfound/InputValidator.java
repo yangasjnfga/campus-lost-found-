@@ -27,6 +27,14 @@ public final class InputValidator {
         return isClean(s) && s.length() <= MAX_DESC;
     }
 
+    /** 联系方式为选填项；填写时同样经过危险字符过滤与长度限制 */
+    public static boolean isValidContact(String s) {
+        if (s == null || s.trim().isEmpty()) {
+            return true;
+        }
+        return isClean(s) && s.length() <= 30;
+    }
+
     private static boolean isClean(String s) {
         if (s == null || s.trim().length() == 0) {
             return false;

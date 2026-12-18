@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌主色：深蓝 + 亮蓝渐变，青色作为点缀 -->
+    <color name="color_primary">#2F5BEA</color>
+    <color name="color_primary_dark">#1E3CA8</color>
+    <color name="color_primary_light">#5B86FF</color>
+    <color name="color_accent">#00BFA5</color>
+
+    <!-- 业务语义色：失物偏珊瑚红，招领偏天空蓝，与地图标记保持一致 -->
+    <color name="color_lost">#E5484D</color>
+    <color name="color_lost_bg">#FDECEC</color>
+    <color name="color_found">#2F80ED</color>
+    <color name="color_found_bg">#E9F2FE</color>
+
+    <!-- 中性色 -->
+    <color name="color_bg">#F4F7FB</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_text_primary">#1B2733</color>
+    <color name="color_text_secondary">#6B7C93</color>
+    <color name="color_text_hint">#9AA8B8</color>
+    <color name="color_divider">#E6ECF3</color>
+    <color name="color_on_primary">#FFFFFF</color>
+</resources>
